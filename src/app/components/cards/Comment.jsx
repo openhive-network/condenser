@@ -17,6 +17,7 @@ import * as transactionActions from 'app/redux/TransactionReducer';
 import * as globalActions from 'app/redux/GlobalReducer';
 import tt from 'counterpart';
 import ImageUserBlockList from 'app/utils/ImageUserBlockList';
+import CompromisedAccounts from 'app/utils/CompromisedAccounts';
 import { allowDelete } from 'app/utils/StateFunctions';
 import { Role } from 'app/utils/Community';
 import Icon from 'app/components/elements/Icon';
@@ -125,7 +126,7 @@ class Comment extends PureComponent {
         const { post } = props;
         if (post) {
             const hide = false && post.getIn(['stats', 'hide']);
-            const gray = post.getIn(['stats', 'gray']);
+            const gray = post.getIn(['stats', 'gray']) || CompromisedAccounts.includes(post.get('author'));
 
             if (hide) {
                 // trigger parent component to show 'reveal comments' button
@@ -158,8 +159,10 @@ class Comment extends PureComponent {
     }
 
     postClickHandler = (e) => {
-        if (e.target.classList.contains('external_link')) {
-            const url = e.target.href;
+        // The click may land on an element inside the link (<b>, <img>): use the link itself.
+        const anchor = e.target.closest ? e.target.closest('a') : null;
+        if (anchor && anchor.classList.contains('external_link')) {
+            const url = anchor.href;
 
             if (!isUrlWhitelisted(url)) {
                 e.preventDefault();
@@ -198,7 +201,9 @@ class Comment extends PureComponent {
 
         const author = post.get('author');
         const comment = post.toJS();
-        const gray = comment.stats.gray || ImageUserBlockList.includes(author);
+        // Compromised accounts: shown like low-rated comments (collapsed, plain text, no links or images).
+        const compromisedAuthor = CompromisedAccounts.includes(author);
+        const gray = comment.stats.gray || ImageUserBlockList.includes(author) || compromisedAuthor;
 
         const allowReply = Role.canComment(community, viewer_role);
         const canEdit = username && username === author;
@@ -211,7 +216,10 @@ class Comment extends PureComponent {
         let controls = null;
         if (!this.state.collapsed && !hide_body) {
             body = gray ? (
-                <pre style={{ opacity: 0.5, whiteSpace: 'pre-wrap' }}>{comment.body}</pre>
+                <div>
+                    {compromisedAuthor && <div className="callout alert">{tt('g.compromised_account_note')}</div>}
+                    <pre style={{ opacity: 0.5, whiteSpace: 'pre-wrap' }}>{comment.body}</pre>
+                </div>
             ) : (
                 <MarkdownViewer
                     formId={postref + '-viewer'}
@@ -321,9 +329,16 @@ class Comment extends PureComponent {
                         )}
                         {!this.state.collapsed
                         && hide_body && <a role="link" tabIndex={0} onClick={this.revealBody}>{tt('g.reveal_comment')}</a>}
+                        {!this.state.collapsed && hide_body && compromisedAuthor && (
+                            <span>
+                                &nbsp;(
+                                {tt('g.compromised_account')}
+                                )
+                            </span>
+                        )}
                         {!this.state.collapsed
                         && !hide_body
-                        && (ignored || gray) && (
+                        && (ignored || gray) && !compromisedAuthor && (
                             <span>
                                 &middot;&nbsp;
                                 {tt('g.will_be_hidden_due_to_low_rating')}

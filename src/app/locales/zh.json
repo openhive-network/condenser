@@ -1,5 +1,7 @@
 {
     "g": {
+        "compromised_account": "可能被盗用的账户",
+        "compromised_account_note": "此账户在可能被盗用的账户名单上。谨防网络钓鱼和诈骗：其链接和图片已被禁用，切勿在其指向的网站上输入您的密钥。",
         "age": "时间",
         "amount": "数量",
         "and": "和",

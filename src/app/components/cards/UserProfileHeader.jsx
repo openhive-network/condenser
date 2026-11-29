@@ -15,6 +15,7 @@ import SanitizedLink from 'app/components/elements/SanitizedLink';
 import { numberWithCommas } from 'app/utils/StateFunctions';
 import TimeAgoWrapper from 'app/components/elements/TimeAgoWrapper';
 import DropdownMenu from 'app/components/elements/DropdownMenu';
+import CompromisedAccounts from 'app/utils/CompromisedAccounts';
 
 const UserProfileHeader = (props) => {
     const {
@@ -28,6 +29,7 @@ const UserProfileHeader = (props) => {
     const [punkVerifiedId, setPunkVerifiedId] = useState(0);
     const website_label = website ? website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : null;
     const isMyAccount = current_user === accountname;
+    const compromisedAccount = CompromisedAccounts.includes(accountname);
 
     let cover_image_style = {};
     if (cover_image && /^https?:\/\//i.test(cover_image)) {
@@ -180,6 +182,7 @@ const UserProfileHeader = (props) => {
 
                     <div>
                         {about && <p className="UserProfile__bio">{about}</p>}
+                        {compromisedAccount && <p className="UserProfile__bio">{tt('g.compromised_account_note')}</p>}
                         <div className="UserProfile__stats">
                             <span>
                                 <Link to={`/@${accountname}/followers`}>
@@ -244,7 +247,7 @@ const UserProfileHeader = (props) => {
                                 <span>
                                     <Icon name="link" />
                                     {' '}
-                                    <SanitizedLink url={website} text={website_label} />
+                                    {compromisedAccount ? website_label : <SanitizedLink url={website} text={website_label} />}
                                 </span>
                             )}
                             <Icon name="calendar" />
