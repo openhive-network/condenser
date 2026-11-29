@@ -147,6 +147,7 @@ class PostFull extends React.Component {
             ...(editorReplyState && { ...editorReplyState }),
             ...(editorEditState && { ...editorEditState }),
             showMutedList: false,
+            showCompromisedContent: false,
         };
 
         this.fbShare = this.fbShare.bind(this);
@@ -484,6 +485,15 @@ class PostFull extends React.Component {
             contentBody = (
                 <SRLWrapper>
                     {compromisedAuthor && <div className="callout alert">{tt('g.compromised_account_note')}</div>}
+                    {compromisedAuthor && !this.state.showCompromisedContent ? (
+                        <button
+                            type="button"
+                            className="button hollow alert"
+                            onClick={() => this.setState({ showCompromisedContent: true })}
+                        >
+                            {tt('g.show')}
+                        </button>
+                    ) : (
                     <MarkdownViewer
                         formId={formId + '-viewer'}
                         text={content_body}
@@ -494,6 +504,7 @@ class PostFull extends React.Component {
                         noLinks={compromisedAuthor}
                         lightbox
                     />
+                    )}
                 </SRLWrapper>
             );
         }

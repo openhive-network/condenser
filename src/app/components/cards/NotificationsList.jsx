@@ -12,6 +12,7 @@ import Icon from 'app/components/elements/Icon';
 import Userpic from 'app/components/elements/Userpic';
 import tt from 'counterpart';
 import classNames from 'classnames';
+import { isFromCompromisedAccount } from 'app/utils/CompromisedAccounts';
 
 const notificationsIcon = (type) => {
     const types = {
@@ -317,7 +318,9 @@ class NotificationsList extends React.Component {
                 </center>
 
                 {notifications && notifications.length > 0 && (
-                    <div style={{ lineHeight: '1rem' }}>{notifications.map((item) => renderItem(item))}</div>
+                    <div style={{ lineHeight: '1rem' }}>
+                        {notifications.filter((item) => !isFromCompromisedAccount(item)).map((item) => renderItem(item))}
+                    </div>
                 )}
                 {!notifications && !notificationActionPending && process.env.BROWSER && (
                     <Callout>Welcome! You do not have any notifications yet.</Callout>

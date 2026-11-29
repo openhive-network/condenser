@@ -1,7 +1,7 @@
 {
     "g": {
-        "compromised_account": "compte compromis",
-        "compromised_account_note": "Ce compte a été signalé comme compromis. Ses liens et ses images sont désactivés. Ne saisissez jamais vos clés sur un site qu'il indique.",
+        "compromised_account": "compte potentiellement compromis",
+        "compromised_account_note": "Ce compte figure sur la liste des comptes potentiellement compromis. Méfiez-vous du phishing et des arnaques : ses liens et ses images sont désactivés, et ne saisissez jamais vos clés sur un site qu'il indique.",
         "age": "ancienneté",
         "amount": "Montant",
         "and": "et",

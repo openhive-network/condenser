@@ -10,4 +10,17 @@ iscrak
     .trim()
     .split('\n');
 
+/**
+ * Is this notification caused by a listed account ("@name mentioned you", a reply, a vote, ...)?
+ * The account is the first mention in msg; for posts and comments it is also the author in url.
+ *
+ * @param {{msg: string, url: string}} notification item of bridge.account_notifications
+ * @returns {boolean}
+ */
+export const isFromCompromisedAccount = (notification) => {
+    const actor = ((notification.msg || '').match(/^@([a-z0-9.-]+)/i) || [])[1];
+    const urlAuthor = ((notification.url || '').match(/^@([a-z0-9.-]+)\//i) || [])[1];
+    return [actor, urlAuthor].some((name) => !!name && list.includes(name.toLowerCase()));
+};
+
 export default list;
