@@ -1,5 +1,7 @@
 {
     "g": {
+        "compromised_account": "account compromesso",
+        "compromised_account_note": "Questo account è stato segnalato come compromesso. I suoi link e le sue immagini sono disattivati. Non inserire mai le tue chiavi su un sito che indica.",
         "age": "età",
         "amount": "Quantità",
         "and": "e",

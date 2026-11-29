@@ -1,5 +1,7 @@
 {
     "g": {
+        "compromised_account": "przejęte konto",
+        "compromised_account_note": "To konto zostało zgłoszone jako przejęte. Jego linki i obrazy są wyłączone. Nigdy nie podawaj swoich kluczy na stronie, którą wskazuje.",
         "administrator": "admin",
         "administrators": "administratorzy",
         "age": "wiek",

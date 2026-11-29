@@ -1,5 +1,7 @@
 {
     "g": {
+        "compromised_account": "compromised account",
+        "compromised_account_note": "This account is reported as compromised. Its links and images are disabled. Never enter your keys on a site it points to.",
         "administrator": "admin",
         "administrators": "admins",
         "age": "age",

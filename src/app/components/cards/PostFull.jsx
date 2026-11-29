@@ -29,6 +29,7 @@ import { APP_DOMAIN, APP_NAME } from 'app/client_config';
 import tt from 'counterpart';
 import userIllegalContent from 'app/utils/userIllegalContent';
 import ImageUserBlockList from 'app/utils/ImageUserBlockList';
+import CompromisedAccounts from 'app/utils/CompromisedAccounts';
 import LoadingIndicator from 'app/components/elements/LoadingIndicator';
 import { allowDelete } from 'app/utils/StateFunctions';
 import { Role } from 'app/utils/Community';
@@ -234,8 +235,10 @@ class PostFull extends React.Component {
     }
 
     postClickHandler = (e) => {
-        if (e.target.classList.contains('external_link')) {
-            const url = e.target.href;
+        // The click may land on an element inside the link (<b>, <img>): use the link itself.
+        const anchor = e.target.closest ? e.target.closest('a') : null;
+        if (anchor && anchor.classList.contains('external_link')) {
+            const url = anchor.href;
 
             if (!isUrlWhitelisted(url)) {
                 e.preventDefault();
@@ -345,8 +348,9 @@ class PostFull extends React.Component {
         //loading = !bIllegalContentUser && !bDMCAStop && partial data loaded;
         const bShowLoading = false;
 
-        // hide images if user is on blacklist
-        const hideImages = ImageUserBlockList.includes(author);
+        // hide images if user is on blacklist; compromised accounts get no images and no links
+        const compromisedAuthor = CompromisedAccounts.includes(author);
+        const hideImages = ImageUserBlockList.includes(author) || compromisedAuthor;
 
         const replyParams = {
             author,
@@ -479,6 +483,7 @@ class PostFull extends React.Component {
         } else {
             contentBody = (
                 <SRLWrapper>
+                    {compromisedAuthor && <div className="callout alert">{tt('g.compromised_account_note')}</div>}
                     <MarkdownViewer
                         formId={formId + '-viewer'}
                         text={content_body}
@@ -486,6 +491,7 @@ class PostFull extends React.Component {
                         highQualityPost={high_quality_post}
                         noImage={post.getIn(['stats', 'gray'])}
                         hideImages={hideImages}
+                        noLinks={compromisedAuthor}
                         lightbox
                     />
                 </SRLWrapper>

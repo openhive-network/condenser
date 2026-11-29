@@ -1,5 +1,7 @@
 {
     "g": {
+        "compromised_account": "cuenta comprometida",
+        "compromised_account_note": "Esta cuenta ha sido reportada como comprometida. Sus enlaces e imágenes están desactivados. Nunca introduzcas tus claves en un sitio que indique.",
         "age": "edad",
         "amount": "Cantidad",
         "and": "y",
