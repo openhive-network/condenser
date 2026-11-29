@@ -5,7 +5,30 @@
  * One account per line. Remove the line once the account is recovered or no longer a threat.
  */
 const list = `
+airdrop-notice
+airdrop.notice
+airdroprewards
+bemybaby
+bunker.hive
+communityrewards
+der.prophet
+grecki-bazar-ewy
+hive-notice
+hive-reward
+hive.airdrop
+hive.airdrops
+hive.blog.reward
+hive.notice
+hiveblock.reward
 iscrak
+jessica-khol
+karenb54
+loyalty.reward
+mencho
+paul.robert
+sps.airdrop
+sps.rewards
+stefany0720
 `
     .trim()
     .split('\n');
