@@ -77,11 +77,12 @@ const XMLSerializer = new xmldom.XMLSerializer();
 /** Embed videos, link mentions and hashtags, etc...
     If hideImages and mutate is set to true all images will be replaced
     by <pre> elements containing just the image url.
+    If noLinks and mutate is set to true every link is replaced by its text.
 */
 export default function (html, {
-    mutate = true, hideImages = false, lightbox = false, proxyAuthToken,
+    mutate = true, hideImages = false, noLinks = false, lightbox = false, proxyAuthToken,
 } = {}) {
-    const state = { mutate, proxyAuthToken };
+    const state = { mutate, noLinks, proxyAuthToken };
     state.hashtags = new Set();
     state.usertags = new Set();
     state.htmltags = new Set();
@@ -166,29 +167,37 @@ export function highlightCodes(html) {
     };
 }
 
+// Does the link text name hive.blog while the link leads to another host?
+// Compares the host the browser will open: "https://hive.blog.evil.com" and
+// "https://hive.blog@evil.com" are not hive.blog.
+function namesHiveBlogButLeadsElsewhere(href, text) {
+    if (href.indexOf('#') === 0) return false; // Allow in-page links
+    if (!/hive\.blog/i.test(text)) return false;
+    const host = Phishing.urlHost(href, 'https://hive.blog/');
+    return host === null || (host !== 'hive.blog' && !host.endsWith('.hive.blog'));
+}
+
 function link(state, child) {
     const url = child.getAttribute('href');
     if (url) {
         state.links.add(url);
         if (state.mutate) {
             // If this link is not relative, http, https, hive -- add https.
-            if (!/^((#)|(\/(?!\/))|(((hive|https?):)?\/\/))/.test(url)) {
-                child.setAttribute('href', 'https://' + url);
+            // Schemes are case-insensitive: "HTTPS://x" must not become "https://HTTPS://x".
+            let href = url;
+            if (!/^((#)|(\/(?!\/))|(((hive|https?):)?\/\/))/i.test(url)) {
+                href = 'https://' + url;
+                child.setAttribute('href', href);
             }
 
-            // Unlink potential phishing attempts
-            if (
-                (url.indexOf('#') !== 0 // Allow in-page links
-                    && child.textContent.match(/(www\.)?hive\.blog/i)
-                    && !url.match(/(hive|https)?:\/\/(.*@)?(www\.)?hive\.blog/i))
-                || Phishing.looksPhishy(url)
-            ) {
+            // Unlink potential phishing attempts, and every link when links are disabled
+            if (state.noLinks || namesHiveBlogButLeadsElsewhere(href, child.textContent) || Phishing.looksPhishy(href)) {
                 const phishyDiv = child.ownerDocument.createElement('div');
                 phishyDiv.textContent = `${child.textContent} / ${url}`;
                 phishyDiv.setAttribute('title', getPhishingWarningMessage());
                 phishyDiv.setAttribute('class', 'phishy');
                 const parentNode = child.parentNode;
-                parentNode.appendChild(phishyDiv);
+                parentNode.insertBefore(phishyDiv, child);
                 parentNode.removeChild(child);
             }
         }
@@ -299,7 +308,7 @@ function linkifyNode(child, state) {
         child = EmbeddedPlayerEmbedNode(child, state.links, state.images);
 
         const data = XMLSerializer.serializeToString(child);
-        const content = linkify(data, mutate, state.hashtags, state.usertags, state.images, state.links);
+        const content = linkify(data, mutate, state.hashtags, state.usertags, state.images, state.links, state.noLinks);
 
         if (mutate && content !== data) {
             const doc = DOMParser.parseFromString(`<span>${content}</span>`, 'text/html');
@@ -321,7 +330,7 @@ function linkifyNode(child, state) {
     }
 }
 
-function linkify(content, mutate, hashtags, usertags, images, links) {
+function linkify(content, mutate, hashtags, usertags, images, links, noLinks = false) {
     // hashtag
     content = content.replace(/(^|\s)(#[-a-z\d]+)/gi, (tag) => {
         if (/#[\d]+$/.test(tag)) return tag; // Don't allow numbers to be tags
@@ -360,8 +369,10 @@ function linkify(content, mutate, hashtags, usertags, images, links) {
         // do not linkify .exe or .zip urls
         if (/\.(zip|exe)$/i.test(ln)) return ln;
 
-        // do not linkify phishy links
-        if (Phishing.looksPhishy(ln)) return `<div title='${getPhishingWarningMessage()}' class='phishy'>${ln}</div>`;
+        // do not linkify phishy links, nor any link when links are disabled
+        if (noLinks || Phishing.looksPhishy(ln)) {
+            return `<div title='${getPhishingWarningMessage()}' class='phishy'>${ln}</div>`;
+        }
 
         if (links) links.add(ln);
         return `<a href="${ln}">${ln}</a>`;

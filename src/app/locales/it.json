@@ -1,5 +1,7 @@
 {
     "g": {
+        "compromised_account": "account potenzialmente compromesso",
+        "compromised_account_note": "Questo account è nell'elenco degli account potenzialmente compromessi. Attenzione a phishing e truffe: i suoi link e le sue immagini sono disattivati, e non inserire mai le tue chiavi su un sito che indica.",
         "age": "età",
         "amount": "Quantità",
         "and": "e",

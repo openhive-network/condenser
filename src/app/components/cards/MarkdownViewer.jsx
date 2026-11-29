@@ -22,6 +22,7 @@ class MarkdownViewer extends Component {
         noImage: PropTypes.bool,
         allowDangerousHTML: PropTypes.bool,
         hideImages: PropTypes.bool, // whether to replace images with just a span containing the src url
+        noLinks: PropTypes.bool, // whether to replace every link with its text
         breaks: PropTypes.bool, // true to use bastardized markdown that cares about newlines
         // used for the ImageUserBlockList
         lightbox: PropTypes.bool,
@@ -33,6 +34,7 @@ class MarkdownViewer extends Component {
         breaks: true,
         className: '',
         hideImages: false,
+        noLinks: false,
         large: false,
         lightbox: false,
     };
@@ -54,7 +56,9 @@ class MarkdownViewer extends Component {
     };
 
     render() {
-        const { noImage, hideImages, lightbox } = this.props;
+        const {
+            noImage, hideImages, noLinks, lightbox,
+        } = this.props;
         const { allowNoImage } = this.state;
         let { text } = this.props;
         if (!text) text = ''; // text can be empty, still view the link meta data
@@ -93,7 +97,11 @@ class MarkdownViewer extends Component {
         }
 
         // Embed videos, link mentions and hashtags, etc...
-        if (renderedText) renderedText = HtmlReady(renderedText, { hideImages, lightbox, proxyAuthToken: this.props.proxyAuthToken }).html;
+        if (renderedText) {
+            renderedText = HtmlReady(renderedText, {
+                hideImages, noLinks, lightbox, proxyAuthToken: this.props.proxyAuthToken,
+            }).html;
+        }
 
         // Complete removal of javascript and other dangerous tags..
         // The must remain as close as possible to dangerouslySetInnerHTML
