@@ -8,6 +8,7 @@
       "defaultSrc": "SDC_HELMET_DEFAULTSRC",
       "fontSrc": "SDC_HELMET_FONTSRC",
       "frameAncestors": "SDC_HELMET_FRAMEANCESTORS",
+      "frameSrc": "SDC_HELMET_FRAMESRC",
       "imgSrc": "SDC_HELMET_IMGSRC",
       "objectSrc": "SDC_HELMET_OBJECTSRC",
       "scriptSrc": "SDC_HELMET_SCRIPTSRC",
@@ -26,6 +27,7 @@
     "site_key": "SDC_RECAPTCHA_SITE_KEY"
   },
   "server_session_secret": "SDC_SESSION_SECRETKEY",
+  "session_key": "SDC_SESSION_KEY",
   "site_domain": "SDC_SITE_DOMAIN",
   "upload_image": "SDC_UPLOAD_IMAGE_URL",
   "session_cookie_key": "SDC_SESSION_COOKIE_KEY",

@@ -1,0 +1,114 @@
+/**
+ * Sites whose links open without the "you are leaving" warning.
+ *
+ * One host per line, lowercase. A listed host also covers its subdomains; matching is done on the
+ * host the browser will open (see Phishing.js). Seeded 2026-11-29 from @hiveio/hivescript 1.4.0
+ * good-domains.json.
+ */
+const list = `
+3speak.co
+3speak.tv
+actifit.io
+apemining.club
+arcange.eu
+aureal.one
+ausbit.dev
+blocktrades.us
+buymeberries.com
+cardauctionz.com
+cinetv.blog
+cryptobrewmaster.io
+crypto-shots.io
+curangel.com
+dblog.org
+d.buzz
+dcity.io
+dcrops.com
+dlease.io
+dline.xyz
+dlux.io
+dpoll.xyz
+d.tube
+dunksocial.io
+ecency.com
+exode.io
+exxp.io
+guiltyparties.com
+hashkings.app
+haveyoubeenhere.com
+hivean.com
+hiveblockexplorer.com
+hiveblocks.com
+hive.blog
+hive.blue
+hivebuzz.me
+hivechain.app
+hivecreators.co
+hivedapps.com
+hivedocs.info
+hive-engine.com
+hivefe.st
+hive.io
+hive-keychain.com
+hiveland.live
+hivelist.io
+hiveonboard.com
+hivepay.io
+hive.pizza
+hiveposh.com
+hiveprojects.io
+hive-roller.com
+hiverss.com
+hivesearcher.com
+hivesigner.com
+hiveslotgames.com
+hivestats.io
+hive.vote
+hivewallet.app
+hivewatchers.com
+inji.com
+kryptogamers.com
+lensy.io
+leodex.io
+leofi.io
+leofinance.io
+liketu.org
+lmac.gallery
+lucksacks.com
+monstermarket.io
+neoxian.city
+nftm.art
+nftshowroom.com
+nfttunz.io
+oceanplanet.io
+openhive.chat
+peakd.com
+peakmonsters.com
+pinmapple.com
+podping.cloud
+podping.org
+proofofbrain.blog
+rabona.io
+risingstargame.com
+spk.network
+splinterlands.com
+splintertalk.io
+sportstalksocial.com
+stemgeeks.net
+syncad.com
+themancaveproject.com
+travelfeed.com
+travelfeed.io
+tribaldex.com
+truvvl.com
+usehive.com
+vimm.tv
+vybrainium.com
+waivio.com
+whive.network
+whyhive.co
+`
+    .trim()
+    .split('\n');
+
+export default list;
