@@ -35,6 +35,7 @@ variables:
         entrypoint: ['']
     tags:
         - public-runner-docker
+        - $RUNNER_TRUST
     only:
         - branches
         - merge_requests
