@@ -8,7 +8,7 @@
       "defaultSrc": "'self' img.3speakcontent.online www.youtube.com player.vimeo.com",
       "fontSrc": "data: fonts.gstatic.com",
       "frameAncestors": "'none'",
-      "frameSrc": "'self' https:",
+      "frameSrc": "'self' https://www.youtube.com https://youtube.com https://player.vimeo.com https://player.twitch.tv https://w.soundcloud.com https://open.spotify.com https://www.mixcloud.com https://player-widget.mixcloud.com https://bandcamp.com https://archive.org https://emb.d.tube https://*.dapplr.in https://embed.truvvl.com https://3speak.tv https://play.3speak.tv",
       "imgSrc": "'self' https://images.hive.blog data:",
       "objectSrc": "'none'",
       "scriptSrc": "'unsafe-inline' 'unsafe-eval' data: https: 'self' www.google-analytics.com connect.facebook.net",

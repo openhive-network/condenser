@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * Regular expressions for detecting and validating provider URLs
- * @type {{htmlReplacement: RegExp, main: RegExp, sanitize: RegExp}}
+ * @type {{htmlReplacement: RegExp, main: RegExp}}
  */
 /*
 <blockquote class="reddit-card" data-card-created="1614855336"><a href="https://www.reddit.com/r/CryptoCurrency/comments/lxcmup/to_all_the_small_hodlers_keeping_your_coins_at_an/">To all the small hodlers, keeping your coins at an exchange might be the best thing for you</a> from <a href="http://www.reddit.com/r/CryptoCurrency">r/CryptoCurrency</a></blockquote>
@@ -10,7 +10,6 @@ import React from 'react';
  */
 const regex = {
     main: /(?:https?:\/\/www\.reddit\.com\/r\/((.*?)\/comments\/.*?\/.*(?:(?:\/\w+)+|\/?))$)/i,
-    sanitize: /(?:https?:\/\/www\.reddit\.com\/r\/((.*?)\/comments\/.*?\/.*(?:(?:\/\w+)+|\/?))$)/i,
     htmlReplacement: /<blockquote class="reddit-card" data-card-created="([0-9]*?)"[^>]*?><a href="(https:\/\/www\.reddit\.com\/r\/(.*?))">(.*)?<\/a> from <a href=".*?">r\/(.*?)<\/a><\/blockquote>\n<script.*<\/script>/i,
 };
 export default regex;
@@ -83,21 +82,6 @@ export function extractMetadata(data) {
     }
 
     return null;
-}
-
-/**
- * Check if the iframe code in the post editor is to an allowed URL
- * @param url
- * @returns {boolean|*}
- */
-export function validateIframeUrl(url) {
-    const match = url.match(regex.sanitize);
-
-    if (match) {
-        return url;
-    }
-
-    return false;
 }
 
 /**
