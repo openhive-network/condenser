@@ -203,3 +203,44 @@ describe('htmlready', () => {
         expect(res).toEqual(htmlified);
     });
 });
+
+describe('htmlready links', () => {
+    const phishy = (html) => HtmlReady(html).html.indexOf('class="phishy"') !== -1;
+    const wrap = (a) => `<xml xmlns="http://www.w3.org/1999/xhtml"><p>${a}</p></xml>`;
+
+    it('renders t.co and listed domains as text in any spelling', () => {
+        expect(phishy(wrap('<a href="https://t.co/IG04Mvq8bL">Claim Rewards</a>'))).toEqual(true);
+        expect(phishy(wrap('<a href="HTTPS://T.CO/IG04Mvq8bL">Claim Rewards</a>'))).toEqual(true);
+        expect(phishy(wrap('<a href="t.co/IG04Mvq8bL">Claim Rewards</a>'))).toEqual(true);
+        expect(phishy(wrap('<a href="https://claim-hive%2Eblog/rewards">Claim</a>'))).toEqual(true);
+        expect(phishy(wrap('<a href="https://claim-hive\u3002blog/rewards">Claim</a>'))).toEqual(true);
+        expect(phishy(wrap('Claim here https://t.co/IG04Mvq8bL now'))).toEqual(true);
+    });
+
+    it('renders links whose text names hive.blog but whose host is another one as text', () => {
+        expect(phishy(wrap('<a href="https://hive.blog.evil.com/x">https://hive.blog/x</a>'))).toEqual(true);
+        expect(phishy(wrap('<a href="https://hive.blog@evil.com/x">hive.blog</a>'))).toEqual(true);
+        expect(phishy(wrap('<a href="https://hive.blog/@user">hive.blog/@user</a>'))).toEqual(false);
+        expect(phishy(wrap('<a href="/@user/post">my post on hive.blog</a>'))).toEqual(false);
+    });
+
+    it('keeps the text in place of the link', () => {
+        const res = HtmlReady(wrap('before <a href="https://t.co/x">link</a> after')).html;
+        expect(res.indexOf('before')).toBeLessThan(res.indexOf('link / https://t.co/x'));
+        expect(res.indexOf('link / https://t.co/x')).toBeLessThan(res.indexOf('after'));
+    });
+
+    it('keeps an upper-case scheme instead of prepending another one', () => {
+        const res = HtmlReady(wrap('<a href="HTTPS://example.com/x">example</a>')).html;
+        expect(res).toContain('href="HTTPS://example.com/x"');
+    });
+
+    it('renders every link as text with noLinks', () => {
+        const html = wrap('<a href="https://example.com/x">example</a> and https://example.org/y');
+        const res = HtmlReady(html, { noLinks: true }).html;
+        expect(res).not.toContain('<a ');
+        expect(res).toContain('https://example.com/x');
+        expect(res).toContain('https://example.org/y');
+        expect(HtmlReady(html).html).toContain('<a href="https://example.com/x"');
+    });
+});

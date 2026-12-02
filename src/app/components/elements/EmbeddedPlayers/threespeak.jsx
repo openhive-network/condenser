@@ -80,6 +80,8 @@ export function genIframeMd(idx, threespeakId, width, height) {
 /**
  * Check if the iframe code in the post editor is to an allowed URL
  * <iframe src="https://play.3speak.tv/watch?v=threespeak/iaarkpvf&mode=iframe"></iframe>
+ * The iframe always opens the player on play.3speak.tv, whatever 3Speak domain the author used
+ * (3speak.online and 3speak.co no longer serve the player).
  * @param url
  * @returns {boolean|*}
  */
@@ -87,7 +89,7 @@ export function validateIframeUrl(url) {
     const match = url.match(regex.sanitize);
 
     if (match) {
-        return url;
+        return `https://play.3speak.tv/watch?v=${match[1]}&mode=iframe`;
     }
 
     return false;
