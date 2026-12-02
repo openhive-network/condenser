@@ -248,6 +248,15 @@ if (env === 'production') {
             }
         } catch (e) { /* invalid URL, skip */ }
     }
+    // The chat widget is an iframe: allow its origin in frame-src when the integration is on
+    if (config.get('openhive_chat_iframe_integration_enable') === 'yes') {
+        try {
+            const chatOrigin = new URL(config.get('openhive_chat_uri')).origin;
+            if (!helmetConfig.directives.frameSrc.includes(chatOrigin)) {
+                helmetConfig.directives.frameSrc.push(chatOrigin);
+            }
+        } catch (e) { /* invalid URL, skip */ }
+    }
     // eslint-disable-next-line prefer-destructuring
     helmetConfig.directives.reportUri = helmetConfig.directives.reportUri[0];
     if (helmetConfig.directives.reportUri === '-') {

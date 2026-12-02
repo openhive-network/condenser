@@ -8,6 +8,7 @@
       "defaultSrc": "SDC_HELMET_DEFAULTSRC",
       "fontSrc": "SDC_HELMET_FONTSRC",
       "frameAncestors": "SDC_HELMET_FRAMEANCESTORS",
+      "frameSrc": "SDC_HELMET_FRAMESRC",
       "imgSrc": "SDC_HELMET_IMGSRC",
       "objectSrc": "SDC_HELMET_OBJECTSRC",
       "scriptSrc": "SDC_HELMET_SCRIPTSRC",
