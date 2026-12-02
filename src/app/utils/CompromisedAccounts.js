@@ -11,6 +11,7 @@ airdroprewards
 bemybaby
 bunker.hive
 communityrewards
+danielito19
 der.prophet
 grecki-bazar-ewy
 hive-notice

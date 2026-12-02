@@ -2,12 +2,11 @@ import React from 'react';
 
 /**
  * Regular expressions for detecting and validating provider URLs
- * @type {{htmlReplacement: RegExp, main: RegExp, sanitize: RegExp}}
+ * @type {{htmlReplacement: RegExp, main: RegExp}}
  */
 //<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Calling parents struggling with juggling act of kids &lt; 3yrs + additional needs, + shielding risk parent + demanding jobs? How are you coping? What changes have you made? Advice appreciated! Hubs &amp; I are beyond exhausted!</p>&mdash; Kuldeep Bahia (@missybahia) <a href="https://twitter.com/missybahia/status/1281295770298318849?ref_src=twsrc%5Etfw">July 9, 2020</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 const regex = {
     main: /(?:https?:\/\/(?:(?:(?:twitter|x)\.com\/(.*?)\/status\/(.*))))/i,
-    sanitize: /(?:https?:\/\/(?:(?:(?:twitter|x)\.com\/(.*?)\/status\/(.*))))/i,
     htmlReplacement: /<blockquote[^>]*?><p[^>]*?>(.*?)<\/p>.*?mdash; (.*)<a href="(https:\/\/(?:twitter|x)\.com\/.*?(.*?\/status\/(.*?))\?.*?)">(.*?)<\/a><\/blockquote>/i,
 };
 export default regex;
@@ -80,21 +79,6 @@ export function extractMetadata(data) {
     }
 
     return null;
-}
-
-/**
- * Check if the iframe code in the post editor is to an allowed URL
- * @param url
- * @returns {boolean|*}
- */
-export function validateIframeUrl(url) {
-    const match = url.match(regex.sanitize);
-
-    if (match) {
-        return url;
-    }
-
-    return false;
 }
 
 /**

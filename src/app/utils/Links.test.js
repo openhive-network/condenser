@@ -243,7 +243,6 @@ describe('Performance', () => {
     });
     it('twitter', () => {
         match(twitterRegex.main, 'https://twitter.com/quochuync/status/1274676558641299459');
-        match(twitterRegex.sanitize, 'https://twitter.com/quochuync/status/1274676558641299459?ref_src=something');
         match(
             twitterRegex.htmlReplacement,
             '<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Dear government and elites in the UK, a short thread about your attempted suppression of Tommy Robinson through your ability to control private enterprises like Twitter, Facebook and YouTube /1</p>&mdash; 🇮🇱Dr BrianofLondon.me (@brianoflondon) <a href="https://twitter.com/brianoflondon/status/1219518959168389121?ref_src=twsrc%5Etfw">January 21, 2020</a></blockquote>'
@@ -272,10 +271,6 @@ describe('Performance', () => {
     it('reddit', () => {
         match(
             redditRegex.main,
-            'https://www.reddit.com/r/Kefir/comments/l1ntst/is_this_kahn_yeast_its_always_start_appearing/'
-        );
-        match(
-            redditRegex.sanitize,
             'https://www.reddit.com/r/Kefir/comments/l1ntst/is_this_kahn_yeast_its_always_start_appearing/'
         );
         match(
