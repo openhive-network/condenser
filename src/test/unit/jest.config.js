@@ -12,6 +12,16 @@ module.exports = {
     testMatch: [
         '**/!(*.integration).(test|spec).(js|jsx)',
     ],
+    // Build outputs copy the sources, tests and snapshots; collecting them duplicates suites and mocks.
+    testPathIgnorePatterns: [
+        '/node_modules/',
+        '<rootDir>/lib/',
+        '<rootDir>/dist/',
+    ],
+    modulePathIgnorePatterns: [
+        '<rootDir>/lib/',
+        '<rootDir>/dist/',
+    ],
     coveragePathIgnorePatterns: [
         '/node_modules/',
         'setupTests.js',
