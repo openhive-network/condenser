@@ -16,6 +16,7 @@ import { numberWithCommas } from 'app/utils/StateFunctions';
 import TimeAgoWrapper from 'app/components/elements/TimeAgoWrapper';
 import DropdownMenu from 'app/components/elements/DropdownMenu';
 import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import profileWebsiteLabel from 'app/utils/ProfileWebsite';
 
 const UserProfileHeader = (props) => {
     const {
@@ -27,7 +28,7 @@ const UserProfileHeader = (props) => {
         ? profile.getIn(['metadata', 'profile']).toJS()
         : {};
     const [punkVerifiedId, setPunkVerifiedId] = useState(0);
-    const website_label = website ? website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : null;
+    const website_label = profileWebsiteLabel(website);
     const isMyAccount = current_user === accountname;
     const compromisedAccount = CompromisedAccounts.includes(accountname);
 
@@ -243,7 +244,7 @@ const UserProfileHeader = (props) => {
                                     {location}
                                 </span>
                             )}
-                            {website && (
+                            {website_label && (
                                 <span>
                                     <Icon name="link" />
                                     {' '}
