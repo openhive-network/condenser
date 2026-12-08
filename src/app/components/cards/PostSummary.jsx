@@ -16,7 +16,7 @@ import Author from 'app/components/elements/Author';
 import Tag from 'app/components/elements/Tag';
 import UserNames from 'app/components/elements/UserNames';
 import ImageUserBlockList from 'app/utils/ImageUserBlockList';
-import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import { isCompromisedAccount } from 'app/utils/CompromisedAccounts';
 import { proxifyImageUrl } from 'app/utils/ProxifyUrl';
 import Userpic, { SIZE_SMALL } from 'app/components/elements/Userpic';
 import { SIGNUP_URL } from 'shared/constants';
@@ -300,7 +300,7 @@ class PostSummary extends React.Component {
         }
 
         let thumb = null;
-        if (!gray && image_link && !ImageUserBlockList.includes(author) && !CompromisedAccounts.includes(author)) {
+        if (!gray && image_link && !ImageUserBlockList.includes(author) && !isCompromisedAccount(author)) {
             // on mobile, we always use blog layout style -- there's no toggler
             // on desktop, we offer a choice of either blog or list
             // if blogmode is false, output an image with a srcset

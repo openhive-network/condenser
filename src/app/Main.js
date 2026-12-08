@@ -13,6 +13,7 @@ import { determineViewMode } from 'app/utils/Links';
 import frontendLogger from 'app/utils/FrontendLogger';
 import Cookies from 'universal-cookie';
 import ConsoleExports from './utils/ConsoleExports';
+import { setOnChainCompromisedAccounts } from 'app/utils/CompromisedAccounts';
 
 window.addEventListener('error', frontendLogger);
 
@@ -127,6 +128,8 @@ function runApp(initial_state) {
     }
 
     try {
+        // the on-chain compromised accounts the server rendered with, before the first render here
+        setOnChainCompromisedAccounts((initial_state.offchain && initial_state.offchain.compromised_accounts) || []);
         clientRender(initial_state);
     } catch (error) {
         console.error('render_error', error);
