@@ -1,7 +1,7 @@
 {
     "g": {
-        "compromised_account": "potentially compromised account",
-        "compromised_account_note": "This account is on the list of potentially compromised accounts. Beware of phishing and scams: its links and images are disabled, and never enter your keys on a site it points to.",
+        "compromised_account": "Flagged account",
+        "compromised_account_note": "This account is on a list of accounts flagged for phishing, scams or abuse (the list may contain mistakes). Its links and images are disabled; never enter your keys on a site it points to.",
         "administrator": "admin",
         "administrators": "admins",
         "age": "age",

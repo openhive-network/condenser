@@ -1,7 +1,7 @@
 {
     "g": {
-        "compromised_account": "cuenta potencialmente comprometida",
-        "compromised_account_note": "Esta cuenta está en la lista de cuentas potencialmente comprometidas. Cuidado con el phishing y las estafas: sus enlaces e imágenes están desactivados, y nunca introduzcas tus claves en un sitio que indique.",
+        "compromised_account": "Cuenta señalada",
+        "compromised_account_note": "Esta cuenta está en una lista de cuentas señaladas por phishing, estafas o abusos (la lista puede contener errores). Sus enlaces e imágenes están desactivados; nunca introduzcas tus claves en un sitio al que te lleve.",
         "age": "edad",
         "amount": "Cantidad",
         "and": "y",

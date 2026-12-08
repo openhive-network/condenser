@@ -15,7 +15,7 @@ import SanitizedLink from 'app/components/elements/SanitizedLink';
 import { numberWithCommas } from 'app/utils/StateFunctions';
 import TimeAgoWrapper from 'app/components/elements/TimeAgoWrapper';
 import DropdownMenu from 'app/components/elements/DropdownMenu';
-import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import { isCompromisedAccount } from 'app/utils/CompromisedAccounts';
 import profileWebsiteLabel from 'app/utils/ProfileWebsite';
 
 const UserProfileHeader = (props) => {
@@ -30,7 +30,7 @@ const UserProfileHeader = (props) => {
     const [punkVerifiedId, setPunkVerifiedId] = useState(0);
     const website_label = profileWebsiteLabel(website);
     const isMyAccount = current_user === accountname;
-    const compromisedAccount = CompromisedAccounts.includes(accountname);
+    const compromisedAccount = isCompromisedAccount(accountname);
 
     let cover_image_style = {};
     if (cover_image && /^https?:\/\//i.test(cover_image)) {

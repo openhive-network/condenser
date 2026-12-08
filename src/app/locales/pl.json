@@ -1,7 +1,7 @@
 {
     "g": {
-        "compromised_account": "potencjalnie przejęte konto",
-        "compromised_account_note": "To konto jest na liście potencjalnie przejętych kont. Uważaj na phishing i oszustwa: jego linki i obrazy są wyłączone, a swoich kluczy nigdy nie podawaj na stronie, którą wskazuje.",
+        "compromised_account": "Oznaczone konto",
+        "compromised_account_note": "To konto jest na liście kont oznaczonych za phishing, oszustwa lub nadużycia (lista może zawierać błędy). Jego linki i obrazy są wyłączone; nigdy nie wpisuj swoich kluczy na stronie, do której prowadzi.",
         "administrator": "admin",
         "administrators": "administratorzy",
         "age": "wiek",

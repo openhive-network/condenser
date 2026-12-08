@@ -17,7 +17,7 @@ import * as transactionActions from 'app/redux/TransactionReducer';
 import * as globalActions from 'app/redux/GlobalReducer';
 import tt from 'counterpart';
 import ImageUserBlockList from 'app/utils/ImageUserBlockList';
-import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import { isCompromisedAccount } from 'app/utils/CompromisedAccounts';
 import { allowDelete } from 'app/utils/StateFunctions';
 import { Role } from 'app/utils/Community';
 import Icon from 'app/components/elements/Icon';
@@ -126,7 +126,7 @@ class Comment extends PureComponent {
         const { post } = props;
         if (post) {
             const hide = false && post.getIn(['stats', 'hide']);
-            const gray = post.getIn(['stats', 'gray']) || CompromisedAccounts.includes(post.get('author'));
+            const gray = post.getIn(['stats', 'gray']) || isCompromisedAccount(post.get('author'));
 
             if (hide) {
                 // trigger parent component to show 'reveal comments' button
@@ -202,7 +202,7 @@ class Comment extends PureComponent {
         const author = post.get('author');
         const comment = post.toJS();
         // Compromised accounts: shown like low-rated comments (collapsed, plain text, no links or images).
-        const compromisedAuthor = CompromisedAccounts.includes(author);
+        const compromisedAuthor = isCompromisedAccount(author);
         const gray = comment.stats.gray || ImageUserBlockList.includes(author) || compromisedAuthor;
 
         const allowReply = Role.canComment(community, viewer_role);
