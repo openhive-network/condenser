@@ -29,7 +29,7 @@ import { APP_DOMAIN, APP_NAME } from 'app/client_config';
 import tt from 'counterpart';
 import userIllegalContent from 'app/utils/userIllegalContent';
 import ImageUserBlockList from 'app/utils/ImageUserBlockList';
-import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import { isCompromisedAccount } from 'app/utils/CompromisedAccounts';
 import LoadingIndicator from 'app/components/elements/LoadingIndicator';
 import { allowDelete } from 'app/utils/StateFunctions';
 import { Role } from 'app/utils/Community';
@@ -350,7 +350,7 @@ class PostFull extends React.Component {
         const bShowLoading = false;
 
         // hide images if user is on blacklist; compromised accounts get no images and no links
-        const compromisedAuthor = CompromisedAccounts.includes(author);
+        const compromisedAuthor = isCompromisedAccount(author);
         const hideImages = ImageUserBlockList.includes(author) || compromisedAuthor;
 
         const replyParams = {

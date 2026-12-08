@@ -20,6 +20,7 @@ import userIllegalContent from 'app/utils/userIllegalContent';
 import hiveCryptoSession from './hive-crypto-session';
 import { getSupportedLocales } from './utils/misc';
 import { specialPosts } from './utils/SpecialPosts';
+import { onChainCompromisedAccounts } from './utils/OnChainCompromisedAccounts';
 import usePostJson from './json/post_json';
 import useUserJson from './json/user_json';
 import useGeneralApi from './api/general';
@@ -279,6 +280,16 @@ if (env !== 'test') {
             resolve();
         });
     }, 300000);
+
+    // @hive.blog's blacklist, the on-chain list of compromised accounts: loaded at start, refreshed every ten minutes
+    app.onChainCompromisedPromise = onChainCompromisedAccounts();
+    setInterval(() => {
+        const refreshed = onChainCompromisedAccounts();
+        // keep serving the previous copy until the new one has arrived
+        refreshed.then(() => {
+            app.onChainCompromisedPromise = refreshed;
+        });
+    }, 600000);
 
     app.use(async (ctx) => {
         await appRender(ctx, supportedLocales, resolvedAssets);

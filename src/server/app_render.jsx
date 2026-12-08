@@ -6,6 +6,7 @@ import secureRandom from 'secure-random';
 import ErrorPage from 'server/server-error';
 import ServerHTML from './server-html';
 import { serverRender } from '../shared/UniversalRender';
+import { setOnChainCompromisedAccounts } from '../app/utils/CompromisedAccounts';
 import { determineViewMode } from '../app/utils/Links';
 import { getSupportedLocales } from './utils/misc';
 
@@ -55,12 +56,16 @@ async function appRender(ctx, locales = false, resolvedAssets = false) {
             login_challenge = secureRandom.randomBuffer(16).toString('hex');
             ctx.session.login_challenge = login_challenge;
         }
+        // @hive.blog's blacklist: this render uses it, and the browser gets the same names in the state
+        const compromisedAccounts = (await ctx.app.onChainCompromisedPromise) || [];
+        setOnChainCompromisedAccounts(compromisedAccounts);
         const offchain = {
             csrf: ctx.csrf,
             new_visit: ctx.session.new_visit,
             config: $STM_Config,
             special_posts: await ctx.app.specialPostsPromise,
             login_challenge,
+            compromised_accounts: compromisedAccounts,
         };
 
         const cookieConsent = {
